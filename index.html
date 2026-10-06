@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>John Robert Moises | Technical Support Engineer & BPA Specialist</title>
+  <meta name="description" content="Portfolio of John Robert G. Moises: Level 1-3 technical support, Laserfiche ECM/DMS, MSSQL, networking and business process automation.">
+
+  <!-- Google Fonts: Bricolage Grotesque (headings) and Instrument Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- All styling lives in style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ======================================================================
+       NAVIGATION
+       Each link jumps to the section with the matching id below.
+       The Theme button is wired up in script.js (id="themeToggle").
+       ====================================================================== -->
+  <nav aria-label="Main">
+    <b>JRM</b>
+    <div>
+      <a href="#chat">Ask</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme">Theme</button>
+    </div>
+  </nav>
+
+
+  <!-- ======================================================================
+       HERO
+       Photo, name, role and the two main buttons.
+       ====================================================================== -->
+  <header class="hero">
+    <img src="photo.png" alt="Portrait of John Robert Moises">
+    <div>
+      <h1>John Robert G. Moises</h1>
+      <div class="role">Technical Support Engineer &amp; BPA Specialist</div>
+      <p>I resolve Level 1 to Level 3 support cases for enterprise clients and build Laserfiche automations that cut manual work.</p>
+      <div class="btns">
+        <a class="btn p" href="#chat">Ask my assistant</a>
+        <a class="btn s" href="mailto:johnrobertmoises@gmail.com">Email me</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ======================================================================
+       CHAT ASSISTANT
+       Left pane: chat. Right pane: code view of the resume data.
+       script.js fills #log, #gutter and #code and handles #chatForm and #chips.
+       The answers themselves live in the KB list at the top of script.js.
+       ====================================================================== -->
+  <section id="chat">
+    <div class="copilot">
+
+      <!-- Left: messages, quick commands and the input box -->
+      <div class="pane chatpane">
+        <div class="chatlog" id="log" aria-live="polite"></div>
+
+        <div class="chips" id="chips">
+          <button type="button">/about</button>
+          <button type="button">/skills</button>
+          <button type="button">/services</button>
+          <button type="button">/experience</button>
+          <button type="button">/education</button>
+          <button type="button">/contact</button>
+        </div>
+
+        <form class="ask" id="chatForm">
+          <input id="q" placeholder="Ask a question or type '/' for commands" autocomplete="off" aria-label="Ask about John">
+          <button type="submit" aria-label="Send">&#10148;</button>
+        </form>
+      </div>
+
+      <!-- Right: line numbers + code (both filled by script.js, keep them empty) -->
+      <div class="pane codepane" aria-label="Resume data">
+        <div class="gutter" id="gutter"></div>
+        <pre id="code"></pre>
+      </div>
+
+    </div>
+
+    <p class="caption">Ask my portfolio assistant about my work, skills and how to reach me.</p>
+
+    <!-- Skills ticker. The second .track is an identical copy (hidden from screen
+         readers) so the scroll loops seamlessly. If you edit one list, edit both. -->
+    <div class="marqwrap" id="marq">
+      <div class="marquee">
+        <div class="track">
+          <span>Laserfiche</span>
+          <span>MSSQL</span>
+          <span>Windows Server</span>
+          <span>VPN</span>
+          <span>REST APIs</span>
+          <span>Virtualization</span>
+          <span>C#</span>
+          <span>Python</span>
+          <span>JavaScript</span>
+          <span>Networking</span>
+          <span>Root cause analysis</span>
+          <span>Agile</span>
+        </div>
+        <div class="track" aria-hidden="true">
+          <span>Laserfiche</span>
+          <span>MSSQL</span>
+          <span>Windows Server</span>
+          <span>VPN</span>
+          <span>REST APIs</span>
+          <span>Virtualization</span>
+          <span>C#</span>
+          <span>Python</span>
+          <span>JavaScript</span>
+          <span>Networking</span>
+          <span>Root cause analysis</span>
+          <span>Agile</span>
+        </div>
+      </div>
+      <button class="pause" id="pause" type="button" aria-label="Pause scrolling">&#10074;&#10074;</button>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       ABOUT
+       ====================================================================== -->
+  <section id="about">
+    <h2>About</h2>
+    <p class="about">I am a Technical Support Engineer and Business Process Automation (BPA) Specialist with hands-on experience in Level 1 to Level 3 support, server administration, networking and enterprise content management systems. I am skilled in remote troubleshooting, MSSQL query optimization and Laserfiche ECM/DMS implementation for client organizations, with a working foundation in programming and scripting. Colleagues know me for meticulous incident documentation, clear technical communication and reliable case resolution.</p>
+  </section>
+
+
+  <!-- ======================================================================
+       SKILLS
+       One card per skill group. Add a skill by adding an <li> to a list.
+       ====================================================================== -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+
+      <div class="skill">
+        <h3>Technical support</h3>
+        <ul class="tags">
+          <li>Level 1 to 3 support</li>
+          <li>Remote monitoring</li>
+          <li>Patch management</li>
+          <li>Incident management</li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h3>Systems &amp; infrastructure</h3>
+        <ul class="tags">
+          <li>Windows Server</li>
+          <li>Virtual machines</li>
+          <li>Laserfiche Cloud</li>
+          <li>ECM/DMS</li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h3>Networking</h3>
+        <ul class="tags">
+          <li>VPN remote access</li>
+          <li>Router configuration</li>
+          <li>TCP/IP &amp; LAN</li>
+          <li>Ports &amp; firewalls</li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h3>Database &amp; automation</h3>
+        <ul class="tags">
+          <li>MSSQL optimization</li>
+          <li>BPA</li>
+          <li>Workflow design</li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h3>Programming &amp; scripting</h3>
+        <ul class="tags">
+          <li>C#</li>
+          <li>JavaScript</li>
+          <li>Python</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>REST APIs</li>
+        </ul>
+      </div>
+
+      <div class="skill">
+        <h3>QA &amp; documentation</h3>
+        <ul class="tags">
+          <li>Manual test cases</li>
+          <li>Root cause analysis</li>
+          <li>Technical documentation</li>
+          <li>Agile</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       SERVICES
+       Three service cards, then the web development template gallery.
+       Each "Inquire" button opens an email with the service in the subject.
+       ====================================================================== -->
+  <section id="services">
+    <h2>Services</h2>
+
+    <div class="services">
+
+      <!-- Service 1: Web Development -->
+      <article class="svc">
+        <div class="ico" aria-hidden="true">&lt;/&gt;</div>
+        <h3>Web Development</h3>
+        <p>Clean, responsive websites built with HTML, CSS and JavaScript.</p>
+        <a class="btn s" href="mailto:johnrobertmoises@gmail.com?subject=Web%20Development%20inquiry">Inquire</a>
+      </article>
+
+      <!-- Service 2: Automations & Programming (based on the resume) -->
+      <article class="svc">
+        <div class="ico" aria-hidden="true">&#9881;</div>
+        <h3>Automations &amp; Programming</h3>
+        <ul>
+          <li>Laserfiche business process automation and workflow design</li>
+          <li>Custom scripts and REST API integrations</li>
+          <li>MSSQL query optimization</li>
+          <li>C#, JavaScript and Python</li>
+        </ul>
+        <a class="btn s" href="mailto:johnrobertmoises@gmail.com?subject=Automation%20inquiry">Inquire</a>
+      </article>
+
+      <!-- Service 3: Technical Consultation & Analysis -->
+      <article class="svc">
+        <div class="ico" aria-hidden="true">&#9906;</div>
+        <h3>Technical Consultation &amp; Analysis</h3>
+        <ul>
+          <li>Root cause analysis of recurring technical issues</li>
+          <li>Server, VM and network troubleshooting and review</li>
+          <li>Clear technical documentation and incident records</li>
+          <li>Remote diagnosis over secure VPN</li>
+        </ul>
+        <a class="btn s" href="mailto:johnrobertmoises@gmail.com?subject=Consultation%20inquiry">Inquire</a>
+      </article>
+
+    </div>
+
+    <!-- Template gallery -->
+    <h3 class="subhead" id="templates"></h3>
+    <div class="templates">
+
+      <!-- TEMPLATES: to show a real template, replace the <div class="shot"></div> with
+           <a href="YOUR-LIVE-DEMO-URL"><div class="shot"><img src="template1.jpg" alt="Template 1 preview"></div></a>
+           and edit the title and description. Copy a whole <article> to add more. -->
+      <!--<article class="tpl">
+        <div class="shot"></div>
+        <h4>Template 1</h4>
+        <p>Add a short description of this template.</p>
+      </article>
+
+      <article class="tpl">
+        <div class="shot"></div>
+        <h4>Template 2</h4>
+        <p>Add a short description of this template.</p>
+      </article>
+
+      <article class="tpl">
+        <div class="shot"></div>
+        <h4>Template 3</h4>
+        <p>Add a short description of this template.</p>
+      </article>-->
+
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       EXPERIENCE
+       Newest first. The current role uses class="case"; past roles use
+       class="case done" (muted stripe).
+       ====================================================================== -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <!-- Current role -->
+    <article class="case">
+      <header>
+        <h3>Junior Technical Support Engineer / BPA Specialist</h3>
+        <span class="status">Oct 2024 to present</span>
+      </header>
+      <div class="meta">Imaging Works Inc. · Document Imaging Services and Solutions Department (DISSD)</div>
+      <ul>
+        <li>Serve as the main technical contact across email, chat and phone, resolving Level 1 to Level 3 cases for enterprise clients.</li>
+        <li>Connect to client environments over secure VPN and fix issues with remote administration tools, minimizing on-site visits.</li>
+        <li>Troubleshoot Laserfiche on-premises installations, virtual machines and servers end to end, restoring service and reducing repeat downtime.</li>
+        <li>Document every incident from intake to resolution, keeping complete case histories that improve handoffs and audit readiness.</li>
+        <li>Optimize MSSQL queries behind Laserfiche automation workflows, improving reliability and cutting repeat issues.</li>
+        <li>Provision virtual machine servers and configure network routing for secure internal-external communication in client deployments.</li>
+        <li>Build custom scripts and REST API integrations that extend Laserfiche automation and reduce manual intervention.</li>
+      </ul>
+    </article>
+
+    <!-- Past role: QA internship -->
+    <article class="case done">
+      <header>
+        <h3>Software Quality Assurance Intern</h3>
+        <span class="status">Apr 2024 to Aug 2024</span>
+      </header>
+      <div class="meta">ThynkerTech · Software Development Team</div>
+      <ul>
+        <li>Designed and maintained manual test cases to verify defect fixes before each release.</li>
+        <li>Analyzed application functionality to ensure full test coverage of critical components.</li>
+        <li>Documented defects with clear reproduction steps, speeding up fixes for developers.</li>
+        <li>Worked with developers in an Agile environment to support on-time feature releases.</li>
+      </ul>
+    </article>
+
+    <!-- Past role: network setup project -->
+    <article class="case done">
+      <header>
+        <h3>IT Support / Network Setup</h3>
+        <span class="status">Jan 2024 to Mar 2024</span>
+      </header>
+      <div class="meta">Project-based</div>
+      <ul>
+        <li>Installed and configured routers across multiple client locations for stable connectivity.</li>
+        <li>Assigned and managed LAN/TCP-IP addressing to keep communication consistent across sites.</li>
+        <li>Strengthened router security with mobile-based access control tools, reducing unauthorized access risk.</li>
+        <li>Resolved connectivity issues through systematic troubleshooting, improving network uptime.</li>
+      </ul>
+    </article>
+  </section>
+
+
+  <!-- ======================================================================
+       EDUCATION
+       ====================================================================== -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <div>
+        <b>Bachelor of Computer Engineering Technology</b>
+        <span>Technological University of the Philippines (TUP), Manila · 2020 to 2024</span>
+      </div>
+      <div>
+        <b>Information and Communications Technology (ICT)</b>
+        <span>AMA Computer Learning Center (ACLC) · 2018 to 2020</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       CONTACT
+       ====================================================================== -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Looking for support engineering or automation help? Send me a message or give me a call.</p>
+    <div class="btns">
+      <a class="btn p" href="mailto:johnrobertmoises@gmail.com">johnrobertmoises@gmail.com</a>
+      <a class="btn s" href="tel:+639945672417">+63 994-567-2417</a>
+    </div>
+    <p style="margin-top:1.2rem">Gagalangin, Tondo, Manila, Philippines</p>
+  </section>
+
+
+  <!-- ======================================================================
+       FOOTER (script.js keeps the year current via id="year")
+       ====================================================================== -->
+  <footer>© <span id="year">2026</span> John Robert G. Moises</footer>
+
+</div>
+
+<!-- Chat answers, theme toggle, ticker pause and nav highlighting -->
+<script src="script.js"></script>
+</body>
+</html>

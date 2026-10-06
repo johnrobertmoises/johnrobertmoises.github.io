@@ -1,0 +1,741 @@
+/* ==========================================================================
+   John Robert G. Moises | Portfolio
+   Dark "GitHub Copilot" style. Sections:
+     1. Theme variables       7. Skills ticker
+     2. Base styles           8. About & Skills
+     3. Layout & buttons      9. Services & templates
+     4. Navigation           10. Experience
+     5. Hero                 11. Education, Contact, Footer
+     6. Chat assistant       12. Responsive (all media queries)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. THEME VARIABLES
+   Dark is the default; the Theme button sets data-theme="light".
+   ========================================================================== */
+:root {
+  --bg: #010409;       /* page background */
+  --panel: #0d1117;    /* cards and panels */
+  --ink: #e6edf3;      /* main text */
+  --muted: #8b949e;    /* secondary text */
+  --line: #30363d;     /* borders and dividers */
+  --accent: #a371f7;   /* purple highlight */
+  --chip: #21183a;     /* tag / badge background */
+
+  box-sizing: border-box;
+  /* keep content clear of phone notches and system bars */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="light"] {
+  --bg: #f6f8fa;
+  --panel: #fff;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --accent: #8250df;
+  --chip: #efe6ff;
+}
+
+
+/* ==========================================================================
+   2. BASE STYLES
+   ========================================================================== */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 1rem/1.65 "Instrument Sans", system-ui, sans-serif;
+  /* blue glow on the left, purple glow on the right, then the solid color */
+  background:
+    radial-gradient(55% 560px at 0% 380px, rgba(56, 139, 253, .28), transparent 70%),
+    radial-gradient(55% 560px at 100% 380px, rgba(163, 113, 247, .32), transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   3. LAYOUT & BUTTONS
+   ========================================================================== */
+.wrap {                      /* centered content column */
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+section {                    /* every section gets a divider line on top */
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+section > h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.7rem;
+}
+
+.btns {                      /* row of buttons */
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: .7rem 1.2rem;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn.p {                     /* primary: filled */
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn.s {                     /* secondary: outlined */
+  color: var(--ink);
+}
+
+
+/* ==========================================================================
+   4. NAVIGATION (pill bar)
+   ========================================================================== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1rem 0;
+}
+
+nav b {                      /* "JRM" logo text */
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.1rem;
+}
+
+nav div {                    /* the pill that holds the links */
+  display: flex;
+  align-items: center;
+  gap: .15rem;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(13, 17, 23, .6);
+  font-size: .95rem;
+}
+
+nav a {
+  padding: .4rem .95rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--ink);
+}
+
+nav a.active {               /* link for the section currently in view */
+  background: var(--panel);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.theme-btn {                 /* light / dark toggle */
+  padding: .3rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
+}
+
+
+/* ==========================================================================
+   5. HERO
+   ========================================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: auto 1fr;   /* photo | text */
+  align-items: center;
+  gap: 2rem;
+  padding: 3rem 0 3.5rem;
+}
+
+.hero img {
+  width: 170px;
+  height: 170px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--line);
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  letter-spacing: -.02em;
+}
+
+.role {
+  margin: .5rem 0 1rem;
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.hero p {
+  max-width: 60ch;
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+
+/* ==========================================================================
+   6. CHAT ASSISTANT (Copilot-style panel)
+   Left: chat. Right: code view of the resume data.
+   ========================================================================== */
+#chat {                      /* no divider above the first section */
+  padding-top: 0;
+  border-top: 0;
+}
+
+.copilot {                   /* the outer panel */
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: minmax(0, 1fr);  /* lets the panes scroll instead of growing */
+  height: 470px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0d1117;
+  color: #e6edf3;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+}
+
+.pane {                      /* shared by the chat and code halves */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ----- Left half: chat ----- */
+.chatpane {
+  padding: 1rem;
+  border-right: 1px solid var(--line);
+}
+
+.chatlog {                   /* scrollable message list */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .9rem;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.msg.u {                     /* visitor's message bubble */
+  align-self: flex-end;
+  max-width: 90%;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #1c2128;
+}
+
+.msg.a h4 {                  /* assistant answer title */
+  margin: 0 0 .4rem;
+  font: 600 .92rem "Instrument Sans", sans-serif;
+}
+
+.msg.a ul {
+  margin: .2rem 0;
+  padding-left: 1.1rem;
+}
+
+.msg.a li {
+  margin: .3rem 0;
+}
+
+.msg.a code {                /* /commands shown inline */
+  padding: .05rem .35rem;
+  border-radius: 5px;
+  background: #1c2128;
+  font-size: .82rem;
+}
+
+.chips {                     /* quick-command buttons */
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .7rem 0;
+}
+
+.chips button {
+  padding: .2rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  color: #8b949e;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+
+.chips button:hover {
+  border-color: var(--accent);
+  color: #e6edf3;
+}
+
+.ask {                       /* input row */
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.ask:focus-within {
+  border-color: var(--accent);
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  padding: .7rem .8rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #e6edf3;
+  font: inherit;
+  font-size: .9rem;
+}
+
+.ask button {                /* send arrow */
+  padding: 0 .9rem;
+  border: 0;
+  background: none;
+  color: #8b949e;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ----- Right half: code view ----- */
+.codepane {
+  flex-direction: row;       /* line numbers | code */
+  padding: 1rem 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+  font: .82rem/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.gutter {                    /* line numbers */
+  flex: none;
+  padding: 0 .9rem;
+  color: #6e7681;
+  text-align: right;
+  white-space: pre;
+  user-select: none;
+}
+
+#code {
+  flex: none;
+  margin: 0;
+  padding-right: 1.5rem;
+  font: inherit;
+  white-space: pre;
+}
+
+/* syntax colors */
+.k { color: #79c0ff; }       /* keys */
+.s { color: #a5d6ff; }       /* strings */
+.c { color: #8b949e; }       /* comments */
+.w { color: #ff7b72; }       /* keywords (const) */
+
+.caption {                   /* text under the panel */
+  max-width: 60ch;
+  margin: 1.5rem auto 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   7. SKILLS TICKER (scrolling marquee)
+   Two identical .track blocks scroll left for a seamless loop.
+   ========================================================================== */
+.marqwrap {
+  position: relative;
+  margin: 2.5rem 0 1rem;
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  /* fade the left and right edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 90%, transparent);
+}
+
+.track {
+  display: flex;
+  flex: none;
+  gap: 3rem;
+  padding-right: 3rem;
+  color: var(--muted);
+  font: 700 1.5rem "Bricolage Grotesque", sans-serif;
+  white-space: nowrap;
+  animation: slide 32s linear infinite;
+}
+
+.marqwrap.paused .track {    /* toggled by the pause button */
+  animation-play-state: paused;
+}
+
+@keyframes slide {
+  to { transform: translateX(-100%); }
+}
+
+.pause {                     /* pause / play button */
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}
+
+
+/* ==========================================================================
+   8. ABOUT & SKILLS
+   ========================================================================== */
+.about {
+  max-width: 70ch;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.skill {                     /* one skill-group card */
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.skill h3 {
+  margin-bottom: .6rem;
+  font-size: 1.05rem;
+}
+
+.tags {                      /* skill chips */
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: .15rem .55rem;
+  border-radius: 6px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: .88rem;
+}
+
+
+/* ==========================================================================
+   9. SERVICES & TEMPLATES
+   ========================================================================== */
+.services,
+.templates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.svc {                       /* one service card */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.svc h3 {
+  margin: .9rem 0 .5rem;
+  font-size: 1.2rem;
+}
+
+.svc p,
+.svc ul {
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+}
+
+.svc ul {
+  padding-left: 1.1rem;
+}
+
+.svc li {
+  margin: .3rem 0;
+}
+
+.svc .btn {                  /* keeps "Inquire" buttons aligned at the bottom */
+  margin-top: auto;
+}
+
+.ico {                       /* small icon square on each card */
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--chip);
+  color: var(--accent);
+  font: 700 1.1rem ui-monospace, Menlo, Consolas, monospace;
+}
+
+.subhead {                   /* "Web development templates" heading */
+  margin: 2.2rem 0 1rem;
+  font-size: 1.3rem;
+}
+
+.tpl {                       /* one template card */
+  padding: .8rem .8rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.tpl h4 {
+  margin: .8rem .3rem .2rem;
+  font: 700 1.05rem "Bricolage Grotesque", sans-serif;
+}
+
+.tpl p {
+  margin: 0 .3rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.shot {                      /* template preview: CSS wireframe placeholder */
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 12% 32% / 36% 8% no-repeat,  /* heading bar */
+    linear-gradient(var(--line), var(--line)) 12% 50% / 55% 5% no-repeat,      /* text line 1 */
+    linear-gradient(var(--line), var(--line)) 12% 62% / 45% 5% no-repeat,      /* text line 2 */
+    linear-gradient(var(--line), var(--line)) 90% 45% / 24% 40% no-repeat,     /* image block */
+    linear-gradient(var(--line), var(--line)) 0 0 / 100% 11% no-repeat,        /* top bar */
+    var(--bg);
+}
+
+.shot img {                  /* use this once you add a real screenshot */
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ==========================================================================
+   10. EXPERIENCE (case cards)
+   ========================================================================== */
+.case {
+  margin-bottom: 1.1rem;
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.case.done {                 /* past roles use a muted stripe */
+  border-left-color: var(--muted);
+}
+
+.case header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+
+.case h3 {
+  font-size: 1.2rem;
+}
+
+.status {                    /* date badge */
+  padding: .15rem .6rem;
+  border-radius: 99px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.meta {                      /* company / department line */
+  margin: .2rem 0 .8rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.case ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.case li {
+  margin: .35rem 0;
+}
+
+
+/* ==========================================================================
+   11. EDUCATION, CONTACT, FOOTER
+   ========================================================================== */
+.edu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.edu div {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.edu b {
+  display: block;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.05rem;
+}
+
+.edu span {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.contact p {
+  max-width: 55ch;
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+}
+
+footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+
+/* ==========================================================================
+   12. RESPONSIVE (kept last so it overrides the rules above)
+   ========================================================================== */
+@media (max-width: 760px) {
+  /* chat panel stacks: chat on top, code underneath */
+  .copilot {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+  }
+
+  .chatpane {
+    border-right: 0;
+  }
+
+  .chatlog {
+    flex: none;
+    height: 300px;           /* fixed height so the log scrolls on phones */
+  }
+
+  .codepane {
+    max-height: 260px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* let the nav pill scroll sideways if the links don't fit */
+  nav div {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 1.5rem;
+    text-align: left;
+  }
+
+  .hero img {
+    width: 130px;
+    height: 130px;
+  }
+}
